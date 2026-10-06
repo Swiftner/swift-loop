@@ -1,6 +1,6 @@
 {
   "name": "swift-loop",
-  "version": "0.0.3",
+  "version": "0.0.4",
   "description": "Turn one shape into a hundred. A faithful rebuild of the classic Looper plugin for modern Figma.",
   "license": "ISC",
   "type": "module",
@@ -35,7 +35,7 @@
     "vitest": "^4.1.8"
   },
   "figma-plugin": {
-    "id": "swift-loop-dev",
+    "id": "1689221124157965155",
     "editorType": ["figma", "figjam"],
     "documentAccess": "dynamic-page",
     "networkAccess": {

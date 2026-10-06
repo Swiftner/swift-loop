@@ -4,6 +4,11 @@ All notable changes to Swift Loop. Versions follow SemVer; the [v0.x.y] anchor l
 
 ## [Unreleased]
 
+## [v0.0.4] — 2026-10-06
+
+### Changed
+- **Real Figma plugin ID.** The manifest now carries Swift Loop's published plugin ID (`1689221124157965155`) instead of the temporary `swift-loop-dev` ID, so the build can be published to Figma.
+
 ## [v0.0.3] — 2026-06-29
 
 ### Added
