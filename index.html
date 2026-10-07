@@ -1,5 +1,5 @@
 <!doctype html>
-<html>
+<html data-theme="dark">
   <head>
     <meta charset="utf-8" />
     <title>Swift Loop — playground</title>
@@ -27,6 +27,7 @@
         --danger-bg: #fef2ef;
         --danger-bd: #f3c3b6;
         --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+        --canvas: var(--panel);
         color-scheme: light;
       }
       /* Dark palette — same logic as the plugin UI: follow the OS preference,
@@ -50,6 +51,7 @@
           --danger: #ff6b4a;
           --danger-bg: #3a221c;
           --danger-bd: #5e2f24;
+          --canvas: #221b4b; /* navy from the Figma Community example images */
           color-scheme: dark;
         }
       }
@@ -71,6 +73,7 @@
         --danger: #ff6b4a;
         --danger-bg: #3a221c;
         --danger-bd: #5e2f24;
+        --canvas: #221b4b;
         color-scheme: dark;
       }
       :root[data-theme="light"] { color-scheme: light; }
@@ -156,7 +159,7 @@
       .stage {
         grid-area: stage;
         position: relative;
-        background: var(--panel);
+        background: var(--canvas);
         border-radius: 12px;
         overflow: hidden;
         border: 1px solid var(--hair);
@@ -601,7 +604,7 @@
             <span>Effects</span>
             <span class="count" id="effects-target">—</span>
           </div>
-          <iframe id="plugin-ui" src="./preview-ui.html"></iframe>
+          <iframe id="plugin-ui" src="./preview-ui.html?theme=dark"></iframe>
           <div class="sidebar-empty" id="sidebar-empty" hidden>
             <div>
               <strong>Nothing selected</strong>

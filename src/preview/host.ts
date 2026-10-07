@@ -6,6 +6,8 @@
 import { sampleRamp } from '../shared/color'
 import { DEFAULT_CONFIG } from '../shared/defaults'
 import type { LoopConfig } from '../shared/types'
+import { DEFAULT_PARAMS, toConfig } from '../ui/legacy/looper-params'
+import { DEFAULT_SHAPE_SVG } from './default-shape'
 import { renderLoop, sourceSize } from './render-loop'
 import { type UploadedShape, loadShape } from './shape'
 
@@ -402,10 +404,15 @@ function startScaleDrag(loop: LoopInstance, e: PointerEvent): void {
 
 // ---- Create / remove loops ------------------------------------------------
 
-function defaultLoopAt(x: number, y: number, shape: UploadedShape | null = null): LoopInstance {
+function defaultLoopAt(
+  x: number,
+  y: number,
+  shape: UploadedShape | null = null,
+  config: LoopConfig = DEFAULT_CONFIG,
+): LoopInstance {
   return {
     id: genId(),
-    config: { ...DEFAULT_CONFIG },
+    config: { ...config },
     shape,
     x,
     y,
@@ -415,11 +422,16 @@ function defaultLoopAt(x: number, y: number, shape: UploadedShape | null = null)
   }
 }
 
-function addLoop(opts: { x?: number; y?: number; shape?: UploadedShape | null }): LoopInstance {
+function addLoop(opts: {
+  x?: number
+  y?: number
+  shape?: UploadedShape | null
+  config?: LoopConfig
+}): LoopInstance {
   const sz = sourceSize(opts.shape ?? null)
   const x = (opts.x ?? viewCenter().x) - sz.w / 2
   const y = (opts.y ?? viewCenter().y) - sz.h / 2
-  const loop = defaultLoopAt(x, y, opts.shape ?? null)
+  const loop = defaultLoopAt(x, y, opts.shape ?? null, opts.config)
   loops.push(loop)
   selectLoop(loop.id)
   renderScene()
@@ -653,9 +665,9 @@ document.getElementById('zoom-fit')?.addEventListener('click', fitView)
 // Preview-only theme toggle. Real hosts drive the plugin UI's theme (Figma via
 // themeColors, Penpot via themechange); here we flip the iframe's data-theme
 // directly so both themes can be exercised regardless of the OS setting.
-let previewTheme: 'light' | 'dark' = window.matchMedia('(prefers-color-scheme: dark)').matches
-  ? 'dark'
-  : 'light'
+// The site opens in dark (set on <html> and the iframe's ?theme=) to match the
+// Figma Community example images.
+let previewTheme: 'light' | 'dark' = 'dark'
 document.getElementById('theme-toggle')?.addEventListener('click', () => {
   previewTheme = previewTheme === 'light' ? 'dark' : 'light'
   // Flip the demo page and the plugin UI together so they stay in lockstep.
@@ -1012,7 +1024,24 @@ iframe.addEventListener('load', () => {
 applyViewBox()
 renderScene()
 
-// Boot with one default loop already on the canvas so designers see something
-// the moment the page loads, instead of having to click "Add circle" first.
-addLoop({})
-fitView()
+// Boot with the blob from the Figma Community example images, looped with the
+// same panel settings as in those images, so visitors see the plugin at its
+// best the moment the page loads.
+async function bootScene(): Promise<void> {
+  const shape = await loadShape(
+    new File([DEFAULT_SHAPE_SVG], 'blob.svg', { type: 'image/svg+xml' }),
+  )
+  const config = toConfig({
+    ...DEFAULT_PARAMS,
+    iterations: 60,
+    posX: 4,
+    posY: 5,
+    scaleW: 50,
+    scaleH: 50,
+    opacityStart: 100,
+    opacityEnd: 20,
+  })
+  addLoop({ shape, config: shape ? config : undefined })
+  fitView()
+}
+void bootScene()
