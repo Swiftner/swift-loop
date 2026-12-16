@@ -10,7 +10,7 @@ You can play with it right now, no Figma required:
 
 Or jump straight to the real thing:
 
-→ **[Install in Figma](https://github.com/Swiftner/swift-loop/releases/latest)**
+→ **[Install in Figma](https://www.figma.com/community/plugin/1689221124157965155/swift-loop)**
 
 ## Why rebuild Looper?
 
@@ -26,7 +26,9 @@ Same spirit as Looper. New engine underneath.
 
 ## Install
 
-The easy way:
+The easy way: open **[Swift Loop on Figma Community](https://www.figma.com/community/plugin/1689221124157965155/swift-loop)** and hit *Open in…*. Done.
+
+The manual way:
 
 1. Grab the latest `swift-loop-vX.Y.Z.zip` from the [Releases page](https://github.com/Swiftner/swift-loop/releases).
 2. Unzip it somewhere safe.
